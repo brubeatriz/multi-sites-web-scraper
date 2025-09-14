@@ -1,4 +1,4 @@
-Multi-Sites Web Scraper V2.0
+Multi-Sites Web Scraper 
 Sistema automatizado de coleta de preços em múltiplos e-commerces brasileiros - Projeto Yellow Belt Vivo
 
 [![Python](https://img.shields.io/
@@ -244,3 +244,4 @@ Equipe - Colaboração excepcional
 Selenium - Framework de automação web
 
 Python Community - Ferramentas e bibliotecas
+
