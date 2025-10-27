@@ -1,0 +1,35 @@
+echo "# Arquivos Python" > .gitignore
+echo "__pycache__/" >> .gitignore
+echo "*.pyc" >> .gitignore
+echo "*.pyo" >> .gitignore
+echo "*.pyd" >> .gitignore
+echo ".Python" >> .gitignore
+echo "env/" >> .gitignore
+echo "venv/" >> .gitignore
+echo ".env" >> .gitignore
+
+echo "" >> .gitignore
+echo "# Arquivos de resultados" >> .gitignore
+echo "*.xlsx" >> .gitignore
+echo "*.csv" >> .gitignore
+echo "backup_*.xlsx" >> .gitignore
+echo "levantamento_*.xlsx" >> .gitignore
+echo "interrompido_*.xlsx" >> .gitignore
+
+echo "" >> .gitignore
+echo "# Arquivos temporários" >> .gitignore
+echo "*.tmp" >> .gitignore
+echo "*.log" >> .gitignore
+echo ".vscode/" >> .gitignore
+echo ".idea/" >> .gitignore
+# Arquivos de resultados do scraper
+*.xlsx
+*.csv
+backup_*.xlsx
+levantamento_*.xlsx
+interrompido_*.xlsx
+
+# Arquivos Python
+__pycache__/
+*.pyc
+.env
