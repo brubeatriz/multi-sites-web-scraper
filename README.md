@@ -65,12 +65,14 @@ Google Chrome instalado
 Conexão com internet estável
 
 1. Clone o repositório
-bash
+```bash
 git clone https://github.com/brubeatriz/multi-sites-web-scraper.git
 cd multi-sites-web-scraper
+```
 2. Instale as dependências
-bash
+```bash
 pip install -r requirements.txt
+```
 3. Prepare sua lista de produtos
 Crie um arquivo lista_produtos.csv ou lista_produtos.xlsx com uma coluna contendo os produtos:
 
@@ -93,13 +95,15 @@ Sites específicos (selecionar manualmente)
 Modo teste (apenas 5 produtos)
 
 Exemplo de Uso
-bash
+```bash
 $ python magalu_scraper.py
 🏢 MULTI-SITES SCRAPER V2.0 - PROJETO YELLOW BELT VIVO
 📁 Arquivo encontrado: lista_produtos.xlsx
 📦 50 produtos detectados
+```
 
 ⚙️ CONFIGURAÇÕES:
+```bash
 1. Todos os 5 sites (RECOMENDADO)
 2. Sites específicos
 3. Teste com poucos produtos (5)
@@ -114,6 +118,8 @@ Escolha: 1
 MAGALU: iPhone 15 Apple → ✅ Apple iPhone 15 128GB...
 AMAZON: iPhone 15 Apple → ✅ Apple iPhone 15 (128 GB)...
 ...
+```
+
 📈 Performance
 Estatísticas Típicas
 Velocidade: ~2-3 produtos/minuto (5 sites simultâneos)
@@ -148,6 +154,7 @@ scraper = MultiSiteScraperFixed(headless=False)
 Limitar Produtos
 python
 # Testar com poucos produtos
+```bash
 scraper.process_products_list(arquivo, max_products=10)
 📁 Estrutura do Projeto
 text
@@ -161,6 +168,7 @@ multi-sites-web-scraper/
     ├── levantamento_multisites_v2_YYYYMMDD_HHMM.xlsx
     ├── backup_v2_3produtos.xlsx
     └── backup_v2_6produtos.xlsx
+```
 🛡️ Recursos de Segurança
 Rate limiting - Delays entre requisições
 
