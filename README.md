@@ -15,24 +15,20 @@ Este projeto foi desenvolvido em equipe para o Yellow Belt da Vivo:
 @Nascimento25 - Pesquisa e validação
 
 🎯 Descrição
-Sistema profissional de web scraping desenvolvido para o Yellow Belt da Vivo, que coleta automaticamente informações de produtos (nome, preços à vista e parcelado, URLs) em 5 principais e-commerces brasileiros simultaneamente, utilizando threading para máxima eficiência.
+Sistema profissional de web scraping desenvolvido para o Yellow Belt da Vivo, que coleta automaticamente informações de produtos (nome, preços à vista e parcelado, URLs) em 3 e-commerces brasileiros (Magazine Luiza, Amazon e Americanas), processando cada site sequencialmente por produto.
 
 🏪 E-commerces Suportados
 Site	Status	Taxa de Sucesso	Observações
 Magazine Luiza	✅ Ativo	~70%	Validação de marca + similaridade
 Amazon Brasil	✅ Ativo	~40%	Sistema híbrido Selenium + Requests
 Americanas	✅ Ativo	~50%	Aguarda carregamento JavaScript
-Casas Bahia	✅ Ativo	~60%	Validação flexível de URLs
-Fast Shop	✅ Ativo	~65%	URL de busca corrigida
 ⚡ Funcionalidades
 🚀 Core Features
-Threading simultâneo - Processa 5 sites em paralelo
+Processamento sequencial - roda os 3 sites, um após o outro, para cada produto da lista
 
 Validação inteligente - Fuzzy matching para encontrar produtos similares
 
 Anti-bot protection - User agents rotativos e delays otimizados
-
-Backup incremental - Salva automaticamente a cada 3 produtos
 
 Relatórios detalhados - Taxa de sucesso por site em tempo real
 
@@ -104,25 +100,25 @@ $ python magalu_scraper.py
 
 ⚙️ CONFIGURAÇÕES:
 ```bash
-1. Todos os 5 sites (RECOMENDADO)
-2. Sites específicos
-3. Teste com poucos produtos (5)
-Escolha: 1
+1. Rodar lista completa
+2. Teste rápido (3 produtos)
+Escolha uma opção: 1
 
 🚀 PROCESSAMENTO INICIADO
 📦 Produtos: 50
-🌐 Sites: MAGALU, AMAZON, AMERICANAS, CASAS BAHIA, FAST SHOP
-⚡ Total de buscas: 250
+🌐 Sites: MAGALU, AMERICANAS, AMAZON
+⚡ Total de buscas: 150
 
 [1/50] iPhone 15
 MAGALU: iPhone 15 Apple → ✅ Apple iPhone 15 128GB...
-AMAZON: iPhone 15 Apple → ✅ Apple iPhone 15 (128 GB)...
+AMERICANAS: iPhone 15 Apple → ✅ Apple iPhone 15 (128 GB)...
+AMAZON: iPhone 15 Apple → ✅ Apple iPhone 15...
 ...
 ```
 
 📈 Performance
 Estatísticas Típicas
-Velocidade: ~2-3 produtos/minuto (5 sites simultâneos)
+Velocidade: variável, já que os sites são processados sequencialmente (não em paralelo)
 
 Taxa geral: ~55% de sucesso
 
@@ -131,31 +127,23 @@ Melhor site: Magazine Luiza (~70%)
 Mais desafiador: Amazon (~40% devido a proteções)
 
 Otimizações Implementadas
-Threading: 5 navegadores simultâneos
-
 Timeouts otimizados: Diferentes por site
 
-Retry automático: 3 tentativas por falha
+Memory-efficient: Fecha o navegador automaticamente após cada produto/site
 
-Memory-efficient: Fecha recursos automaticamente
-
-Incremental saves: Não perde progresso
-
-🔧 Configurações Avançadas
-Customizar Sites
-python
-# Executar apenas sites específicos
-enable_sites = ['magalu', 'amazon']
-scraper.process_products_list(arquivo, enable_sites=enable_sites)
+Bloqueio de imagens: Acelera o carregamento das páginas
 Modo Debug
 python
-# Executar em modo visível (não headless)
-scraper = MultiSiteScraperFixed(headless=False)
+# HEADLESS_MODE já vem como False por padrão no topo do arquivo (magalu_scraper.py),
+# então o Chrome abre visível a cada execução. Para rodar sem interface gráfica,
+# mude a constante no início do arquivo:
+HEADLESS_MODE = True
 Limitar Produtos
 python
 # Testar com poucos produtos
 ```bash
-scraper.process_products_list(arquivo, max_products=10)
+scraper = MultiSiteScraper()
+scraper.run(filepath, max_products=10)
 📁 Estrutura do Projeto
 text
 multi-sites-web-scraper/
@@ -164,10 +152,7 @@ multi-sites-web-scraper/
 ├── requirements.txt           # Dependências Python
 ├── .gitignore                # Arquivos ignorados pelo Git
 ├── README.md                 # Este arquivo
-└── resultados/               # Arquivos de saída (criado automaticamente)
-    ├── levantamento_multisites_v2_YYYYMMDD_HHMM.xlsx
-    ├── backup_v2_3produtos.xlsx
-    └── backup_v2_6produtos.xlsx
+└── resultado_magalu_amer_amazon_YYYYMMDD-HHMM.xlsx   # Arquivo de saída, salvo na raiz do projeto ao final da execução
 ```
 🛡️ Recursos de Segurança
 Rate limiting - Delays entre requisições
